@@ -114,5 +114,7 @@ class TestGetChannelLayer:
 
     def test_get_channel_layer_invalid(self, faker: Faker) -> None:
         """Test if :func:`get_channel_layer` raises for invalid alias."""
-        with pytest.raises(ImproperlyConfigured):
-            get_channel_layer(faker.slug())
+        alias = faker.slug()
+
+        with pytest.raises(ImproperlyConfigured, match=f"^{alias} isn't an available channel layer$"):
+            get_channel_layer(alias)

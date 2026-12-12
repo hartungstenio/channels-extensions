@@ -8,6 +8,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+
+- The `ImproperlyConfigured` raised by `get_channel_layer` now names the missing alias instead of a literal `{alias}`.
+
 ## [1.0.0] - 2026-11-17
 
 ### Added

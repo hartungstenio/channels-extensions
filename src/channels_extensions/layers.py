@@ -96,7 +96,7 @@ def get_channel_layer(alias: str = DEFAULT_CHANNEL_LAYER) -> BaseChannelLayer:
     channel_layer: BaseChannelLayer | None = original_get_channel_layer(alias)
 
     if not channel_layer:
-        msg: str = "{alias} isn't an available channel layer"
+        msg: str = f"{alias} isn't an available channel layer"
         raise ImproperlyConfigured(msg)
 
     return channel_layer
