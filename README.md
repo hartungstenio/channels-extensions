@@ -4,9 +4,10 @@
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/channels-extensions.svg)](https://pypi.org/project/channels-extensions)
 
 Following the [Library Skills](https://library-skills.io/) project, the
-installed package includes a `channels-extensions` Agent Skill under
-`channels_extensions/.agents/skills/channels-extensions/SKILL.md` to help coding
-agents integrate and use the library in Django Channels projects.
+installed package includes Agent Skills under `channels_extensions/.agents/skills/`
+to help coding agents work with the library in Django Channels projects:
+`channels-extensions` to integrate and use it, and `channels-extensions-upgrade`
+to move a project off deprecated or removed APIs when upgrading.
 
 -----
 
