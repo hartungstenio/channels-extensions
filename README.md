@@ -79,7 +79,7 @@ application = ProtocolTypeRouter(
 ```
 
 ### ThreadSensitiveMiddleware
-By default, every `sync_to_async(thread_sensitive=True)` call (the ORM, the async ORM) runs on a single process-wide thread, so concurrent connections block each other. This middleware runs each connection inside its own `asgiref.sync.ThreadSensitiveContext`, and closes the database connections opened on that context's thread when the connection ends.
+By default, every `sync_to_async(thread_sensitive=True)` call (the ORM, the async ORM) runs on a single process-wide thread, so concurrent connections block each other. This middleware runs each connection inside its own `asgiref.sync.ThreadSensitiveContext`, and closes the database connections opened on that context's thread when the connection ends, persistent ones (`CONN_MAX_AGE`) included.
 
 Place it as the outermost middleware, for both `http` and `websocket`:
 ```python

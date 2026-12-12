@@ -3,14 +3,15 @@ from typing import Any
 from unittest import mock
 
 import pytest
-from asgiref.sync import SyncToAsync, async_to_sync
+from asgiref.sync import SyncToAsync, async_to_sync, sync_to_async
+from django.db import connections
 
 from channels_extensions.middleware import ThreadSensitiveMiddleware
 
 
-@pytest.fixture(autouse=True)
-def mock_aclose_old_connections() -> Iterator[mock.AsyncMock]:
-    with mock.patch("channels_extensions.middleware.aclose_old_connections", new_callable=mock.AsyncMock) as mocked:
+@pytest.fixture
+def mock_connections() -> Iterator[mock.MagicMock]:
+    with mock.patch("channels_extensions.middleware.connections") as mocked:
         yield mocked
 
 
@@ -46,15 +47,36 @@ class TestThreadSensitiveMiddleware:
 
         assert async_to_sync(run)() is None
 
-    def test_call_closes_old_connections(self, mock_aclose_old_connections: mock.AsyncMock) -> None:
+    def test_call_closes_connections(self, mock_connections: mock.MagicMock) -> None:
         async_to_sync(ThreadSensitiveMiddleware(mock.AsyncMock()))({}, mock.AsyncMock(), mock.AsyncMock())
 
-        mock_aclose_old_connections.assert_awaited_once_with()
+        mock_connections.close_all.assert_called_once_with()
 
-    def test_call_closes_old_connections_when_inner_raises(self, mock_aclose_old_connections: mock.AsyncMock) -> None:
+    def test_call_closes_connections_when_inner_raises(self, mock_connections: mock.MagicMock) -> None:
         inner = mock.AsyncMock(side_effect=RuntimeError("boom"))
 
         with pytest.raises(RuntimeError, match="boom"):
             async_to_sync(ThreadSensitiveMiddleware(inner))({}, mock.AsyncMock(), mock.AsyncMock())
 
-        mock_aclose_old_connections.assert_awaited_once_with()
+        mock_connections.close_all.assert_called_once_with()
+
+    @pytest.mark.django_db(transaction=True)
+    def test_call_closes_persistent_connections(self) -> None:
+        closes: list[mock.Mock] = []
+
+        def connect() -> None:
+            connection = connections["default"]
+            connection.ensure_connection()
+            connection.close_at = None  # As with CONN_MAX_AGE = None: never obsolete.
+            # The in-memory SQLite test database ignores close(), so check that it is called.
+            close = mock.Mock(wraps=connection.close)
+            connection.close = close  # type: ignore[method-assign]
+            closes.append(close)
+
+        async def inner(scope: dict[str, Any], receive: object, send: object) -> None:  # noqa: ARG001
+            await sync_to_async(connect)()
+
+        async_to_sync(ThreadSensitiveMiddleware(inner))({}, mock.AsyncMock(), mock.AsyncMock())
+
+        assert len(closes) == 1
+        closes[0].assert_called_once_with()
