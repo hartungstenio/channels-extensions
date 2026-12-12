@@ -1,42 +1,25 @@
-"""WebSocket consumers backed by ``orjson``."""
+"""Deprecated alias of :mod:`channels_extensions.contrib.orjson`."""
 
 from __future__ import annotations
 
-# Python 3.15+: defer importing the optional ``orjson`` extra until first use.
-__lazy_modules__ = ["orjson", "django_orjson"]
+import warnings
+from typing import TYPE_CHECKING, Any
 
-from typing import Any
+if TYPE_CHECKING:
+    from channels_extensions.contrib.orjson import AsyncJsonWebsocketConsumer, JsonWebsocketConsumer
 
-import orjson
-from channels.generic import websocket
-from django_orjson import default
-
-from channels_extensions._compat import override
+__all__ = ["AsyncJsonWebsocketConsumer", "JsonWebsocketConsumer"]
 
 
-class JsonWebsocketConsumer(websocket.JsonWebsocketConsumer):
-    """Synchronous JSON WebSocket consumer that encodes and decodes with ``orjson``."""
+def __getattr__(name: str) -> Any:  # noqa: ANN401
+    if name in __all__:
+        warnings.warn(
+            f"channels_extensions.consumers.{name} is deprecated, use channels_extensions.contrib.orjson.{name}.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        from channels_extensions.contrib import orjson  # noqa: PLC0415
 
-    @override
-    @classmethod
-    def decode_json(cls, text_data: str) -> Any:
-        return orjson.loads(text_data)
-
-    @override
-    @classmethod
-    def encode_json(cls, content: Any) -> str:
-        return orjson.dumps(content, default=default).decode()
-
-
-class AsyncJsonWebsocketConsumer(websocket.AsyncJsonWebsocketConsumer):
-    """Asynchronous JSON WebSocket consumer that encodes and decodes with ``orjson``."""
-
-    @override
-    @classmethod
-    async def decode_json(cls, text_data: str) -> Any:
-        return orjson.loads(text_data)
-
-    @override
-    @classmethod
-    async def encode_json(cls, content: Any) -> str:
-        return orjson.dumps(content, default=default).decode()
+        return getattr(orjson, name)
+    msg = f"module {__name__!r} has no attribute {name!r}"
+    raise AttributeError(msg)
