@@ -26,7 +26,7 @@ pip install channels-extensions[msgspec]
 ## Usage
 
 ### DummyChannelLayer
-```DummyChannelLayer``` is an noop (almost) implementation of `BaseChannelLayer`. Messages sent to it are never available, and `receive` never returns.
+`DummyChannelLayer` is an almost no-op implementation of `BaseChannelLayer`. Messages sent to it are never available, and `receive` never returns.
 
 All methods work as checkpoints to the event loop, yielding control back to it at least once.
 
@@ -42,7 +42,7 @@ CHANNEL_LAYERS = {
 This is simply a version of channels `get_channel_layer`, but it raises an `ImproperlyConfigured` if the alias does not exist.
 
 ### CurrentSiteMiddleware
-A middleware that mimics django's `CurrentSiteMiddleware`. It adds a `site` key to the scope:
+A middleware that mimics django's `CurrentSiteMiddleware`. It adds the current site, from `SITE_ID`, under a `site` key of the scope:
 ```python
 class EchoSiteConsumer(AsyncConsumer):
     async def websocket_connect(self, event):
@@ -56,7 +56,7 @@ class EchoSiteConsumer(AsyncConsumer):
         await self.send(
             {
                 "type": "websocket.send",
-                "text": self.scope["site"],
+                "text": self.scope["site"].domain,
             }
         )
 
