@@ -70,6 +70,9 @@ Documentation and repository rules:
 - User-visible changes are under `[Unreleased]` in `CHANGELOG.md`, in the right section.
 - `src/channels_extensions/.agents/skills/channels-extensions/SKILL.md` is updated when
   the change affects how users integrate or use the library.
+- Changes that require users to change their code or settings, now or once a
+  deprecation is removed, are described under `Unreleased` in
+  `src/channels_extensions/.agents/skills/channels-extensions-upgrade/SKILL.md`.
 - Workflow or `action.yml` changes come with an updated `.github/workflows/actions.lock`
   in the same change. New workflows declare minimal `permissions` and use
   `persist-credentials: false` on `actions/checkout`.

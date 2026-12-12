@@ -7,6 +7,14 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md). In addition:
 - Update `src/channels_extensions/.agents/skills/channels-extensions/SKILL.md` whenever a
   change affects how users integrate or use the library, including public APIs,
   configuration, and recommended usage.
+- When a change requires users to change their code or settings to keep working, now
+  or once a deprecation is removed, such as a removed, reworked or deprecated public
+  API or setting, update the upgrade skill in
+  `src/channels_extensions/.agents/skills/channels-extensions-upgrade/SKILL.md`,
+  creating it if it does not exist yet. Under a section for the release that
+  introduces the change (`Unreleased` until it is published), describe how to find
+  the affected code in the user's project and how to rewrite it, with before and
+  after examples. Keep the usage skill describing only the current behavior.
 - Run the focused test file first. Before finishing, run `hatch test --all` and every
   check in CONTRIBUTING.md, and report any failure instead of declaring the work done.
 - Before committing, have the `code-reviewer` subagent (`.agents/agents/code-reviewer.md`)
