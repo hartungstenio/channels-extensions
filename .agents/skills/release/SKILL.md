@@ -39,10 +39,12 @@ Conventions:
    - At the end of the file, change the `[unreleased]` link to
      `compare/v<version>...HEAD` and add, below it,
      `[<version>]: https://github.com/hartungstenio/channels-extensions/compare/v<previous>...v<version>`.
-6. Commit with `🔧 prepare the changelog for <version>`, push the branch,
+6. If `src/channels_extensions/.agents/skills/channels-extensions-upgrade/SKILL.md`
+   exists and has an `Unreleased` section, rename it to the version.
+7. Commit with `🔧 prepare the changelog for <version>`, push the branch,
    and open a pull request to `main` with the same title, listing the version
    and the main changes.
-7. Stop and ask the user to merge the pull request. Continue only after they
+8. Stop and ask the user to merge the pull request. Continue only after they
    say it is merged.
 
 ## 2. Tag the release
