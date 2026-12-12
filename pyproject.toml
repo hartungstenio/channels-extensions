@@ -33,6 +33,7 @@ dependencies = [
 dynamic = ["version"]
 
 [project.optional-dependencies]
+msgspec = ["django-msgspec", "msgspec"]
 orjson = ["django-orjson", "orjson"]
 
 [project.urls]
@@ -102,11 +103,11 @@ source = "vcs"
 requires-hatch = ">=1.18.0"
 
 [tool.hatch.envs.default]
-features = ["orjson"]
+features = ["msgspec", "orjson"]
 dependency-groups = ["dev"]
 
 [tool.hatch.envs.hatch-check-types]
-features = ["orjson"]
+features = ["msgspec", "orjson"]
 dependency-groups = ["types"]
 
 [tool.hatch.envs.hatch-check-types.scripts]
@@ -116,7 +117,7 @@ check = [
 ]
 
 [tool.hatch.envs.hatch-test]
-features = ["orjson"]
+features = ["msgspec", "orjson"]
 dependency-groups = ["dev"]
 
 [[tool.hatch.envs.hatch-test.matrix]]

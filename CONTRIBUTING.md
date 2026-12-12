@@ -13,7 +13,7 @@ Changes must work on every Python, Django and Channels version declared in `pypr
   extensions for Django Channels (channel layers, consumers, ASGI middlewares); keep each
   module self-contained.
 - Integrations with optional third-party packages live in `src/channels_extensions/contrib/`
-  and are installed through extras (`orjson`). Never import them from the rest
+  and are installed through extras (`msgspec`, `orjson`). Never import them from the rest
   of the package.
 - Tests live in `tests/` and use the Django project in `testproj/`.
 
