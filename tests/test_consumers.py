@@ -4,14 +4,33 @@ from channels_extensions import consumers
 from channels_extensions.contrib import orjson
 
 
-class TestConsumers:
-    @pytest.mark.parametrize("name", ["JsonWebsocketConsumer", "AsyncJsonWebsocketConsumer"])
-    def test_getattr_deprecated_alias(self, name: str) -> None:
-        with pytest.deprecated_call(match=rf"channels_extensions\.contrib\.orjson\.{name}"):
-            result = getattr(consumers, name)
+class TestJsonWebsocketConsumer:
+    def test_init_deprecated(self) -> None:
+        with pytest.deprecated_call(match=r"channels_extensions\.contrib\.orjson\.JsonWebsocketConsumer"):
+            consumer = consumers.JsonWebsocketConsumer()
 
-        assert result is getattr(orjson, name)
+        assert isinstance(consumer, orjson.JsonWebsocketConsumer)
 
-    def test_getattr_unknown(self) -> None:
-        with pytest.raises(AttributeError):
-            _ = consumers.Unknown  # type: ignore[attr-defined]
+    def test_init_subclass_deprecated(self) -> None:
+        with pytest.deprecated_call(match=r"channels_extensions\.contrib\.orjson\.JsonWebsocketConsumer"):
+
+            class Consumer(consumers.JsonWebsocketConsumer):
+                pass
+
+        assert issubclass(Consumer, orjson.JsonWebsocketConsumer)
+
+
+class TestAsyncJsonWebsocketConsumer:
+    def test_init_deprecated(self) -> None:
+        with pytest.deprecated_call(match=r"channels_extensions\.contrib\.orjson\.AsyncJsonWebsocketConsumer"):
+            consumer = consumers.AsyncJsonWebsocketConsumer()
+
+        assert isinstance(consumer, orjson.AsyncJsonWebsocketConsumer)
+
+    def test_init_subclass_deprecated(self) -> None:
+        with pytest.deprecated_call(match=r"channels_extensions\.contrib\.orjson\.AsyncJsonWebsocketConsumer"):
+
+            class Consumer(consumers.AsyncJsonWebsocketConsumer):
+                pass
+
+        assert issubclass(Consumer, orjson.AsyncJsonWebsocketConsumer)

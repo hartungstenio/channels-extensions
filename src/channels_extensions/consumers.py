@@ -1,25 +1,16 @@
-"""Deprecated alias of :mod:`channels_extensions.contrib.orjson`."""
+"""Deprecated aliases of :mod:`channels_extensions.contrib.orjson`."""
 
 from __future__ import annotations
 
-import warnings
-from typing import TYPE_CHECKING, Any
-
-if TYPE_CHECKING:
-    from channels_extensions.contrib.orjson import AsyncJsonWebsocketConsumer, JsonWebsocketConsumer
-
-__all__ = ["AsyncJsonWebsocketConsumer", "JsonWebsocketConsumer"]
+from channels_extensions._compat import deprecated
+from channels_extensions.contrib import orjson
 
 
-def __getattr__(name: str) -> Any:  # noqa: ANN401
-    if name in __all__:
-        warnings.warn(
-            f"channels_extensions.consumers.{name} is deprecated, use channels_extensions.contrib.orjson.{name}.",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        from channels_extensions.contrib import orjson  # noqa: PLC0415
+@deprecated("Use channels_extensions.contrib.orjson.JsonWebsocketConsumer instead.")
+class JsonWebsocketConsumer(orjson.JsonWebsocketConsumer):
+    """Deprecated alias of :class:`channels_extensions.contrib.orjson.JsonWebsocketConsumer`."""
 
-        return getattr(orjson, name)
-    msg = f"module {__name__!r} has no attribute {name!r}"
-    raise AttributeError(msg)
+
+@deprecated("Use channels_extensions.contrib.orjson.AsyncJsonWebsocketConsumer instead.")
+class AsyncJsonWebsocketConsumer(orjson.AsyncJsonWebsocketConsumer):
+    """Deprecated alias of :class:`channels_extensions.contrib.orjson.AsyncJsonWebsocketConsumer`."""
