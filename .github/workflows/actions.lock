@@ -12,6 +12,7 @@ workflows:
     '.github/workflows/tests.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
+        - 'pypa/hatch@install'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -35,3 +36,8 @@ dependencies:
         repo_id: 178055147
         uses:
             - 'actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405'
+    'pypa/hatch@install':
+        ref: 'install'
+        commit: 'sha1-1c37a87f6963361f9d6829f5cf11ad717a0e1f87'
+        owner_id: 647025
+        repo_id: 92997800
