@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-# Python 3.15+: defer importing ``channels.db`` until first use.
-__lazy_modules__ = ["channels.db"]
+# Python 3.15+: defer importing ``django.db`` until first use.
+__lazy_modules__ = ["django.db"]
 
 from typing import TYPE_CHECKING, Any
 
-from asgiref.sync import ThreadSensitiveContext
-from channels.db import aclose_old_connections
+from asgiref.sync import ThreadSensitiveContext, sync_to_async
 from channels.middleware import BaseMiddleware
+from django.db import connections
 
 from ._compat import override
 
@@ -24,9 +24,10 @@ class ThreadSensitiveMiddleware(BaseMiddleware):
     is serialized on a single process-wide thread. With this middleware each scope gets its
     own thread, so independent connections do not block each other.
 
-    The context's thread is discarded when the scope ends, so database connections opened on
-    it are closed before leaving the context. Otherwise, WebSocket consumers using
-    ``sync_to_async`` or the async ORM would never return their connection to the pool.
+    The context's thread is discarded when the scope ends, so every database connection opened
+    on it is closed before leaving the context, even persistent ones (``CONN_MAX_AGE``), which
+    could never be reused. Otherwise, WebSocket consumers using ``sync_to_async`` or the async
+    ORM would never return their connection to the pool.
 
     Place it as the outermost middleware, wrapping tracing, authentication and the like.
     Each WebSocket that queried the database holds a connection until it closes, so size the
@@ -40,4 +41,5 @@ class ThreadSensitiveMiddleware(BaseMiddleware):
             try:
                 return await super().__call__(scope, receive, send)  # type: ignore[arg-type]
             finally:
-                await aclose_old_connections()
+                # Runs on the context's thread, whose connections are about to be discarded.
+                await sync_to_async(connections.close_all)()
