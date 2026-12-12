@@ -12,8 +12,7 @@ pytestmark = pytest.mark.django_db
 
 
 class TestCurrentSiteMiddleware:
-    def test_adds_site_to_scope(self, settings: Settings) -> None:
-        scope: dict[str, Any] = {}
+    def test_call_adds_site(self, scope: dict[str, Any], settings: Settings) -> None:
         receive = mock.AsyncMock()
         send = mock.AsyncMock()
         inner = mock.AsyncMock()
@@ -25,14 +24,16 @@ class TestCurrentSiteMiddleware:
         async_to_sync(middleware)(scope, receive, send)
 
         inner.assert_awaited_once_with(expected_scope, receive, send)
+        assert "site" not in scope
 
-    def test_site_already_in_scope(self, settings: Settings) -> None:
-        scope: dict[str, Any] = {"site": Site.objects.get_or_create(domain="example.com")[0]}
+    def test_call_site_already_in_scope(self, scope: dict[str, Any], settings: Settings) -> None:
+        site, _ = Site.objects.get_or_create(domain="example.com")
+        scope["site"] = site
         receive = mock.AsyncMock()
         send = mock.AsyncMock()
         inner = mock.AsyncMock()
 
-        settings.SITE_ID = scope["site"].pk
+        settings.SITE_ID = site.pk
 
         middleware = CurrentSiteMiddleware(inner)
         async_to_sync(middleware)(scope, receive, send)
