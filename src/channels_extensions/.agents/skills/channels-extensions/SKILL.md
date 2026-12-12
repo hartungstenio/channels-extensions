@@ -53,7 +53,8 @@ class ChatConsumer(AsyncJsonWebsocketConsumer):
   library `json`.
 - Do not import a `contrib` module unless its extra is installed.
 - `channels_extensions.consumers` is a deprecated alias of
-  `channels_extensions.contrib.orjson`; import from `contrib.orjson` instead.
+  `channels_extensions.contrib.orjson`; to migrate, follow the
+  `channels-extensions-upgrade` skill.
 
 ## Channel layers
 
