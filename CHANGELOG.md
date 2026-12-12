@@ -16,6 +16,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Changed
 
 - The `orjson`-backed consumers moved to `channels_extensions.contrib.orjson`.
+- `CurrentSiteMiddleware` no longer holds a process-wide lock while looking up the site, so concurrent connections do not wait for each other.
+- On Python 3.15+, `channels_extensions.sites` also imports `channels.db` lazily.
 
 ### Deprecated
 
