@@ -8,6 +8,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Changed
+
+- The `orjson`-backed consumers moved to `channels_extensions.contrib.orjson`.
+
+### Deprecated
+
+- `channels_extensions.consumers`; import from `channels_extensions.contrib.orjson` instead.
+
 ### Fixed
 
 - The `ImproperlyConfigured` raised by `get_channel_layer` now names the missing alias instead of a literal `{alias}`.

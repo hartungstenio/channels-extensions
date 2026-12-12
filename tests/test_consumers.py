@@ -1,54 +1,17 @@
-import uuid
-
 import pytest
 
-from channels_extensions.consumers import AsyncJsonWebsocketConsumer, JsonWebsocketConsumer
+from channels_extensions import consumers
+from channels_extensions.contrib import orjson
 
 
-class TestJsonWebsocketConsumer:
-    def test_decode_json(self) -> None:
-        payload = '{"type":"message","text":"hello"}'
+class TestConsumers:
+    @pytest.mark.parametrize("name", ["JsonWebsocketConsumer", "AsyncJsonWebsocketConsumer"])
+    def test_getattr_deprecated_alias(self, name: str) -> None:
+        with pytest.deprecated_call(match=rf"channels_extensions\.contrib\.orjson\.{name}"):
+            result = getattr(consumers, name)
 
-        result = JsonWebsocketConsumer.decode_json(payload)
+        assert result is getattr(orjson, name)
 
-        assert result == {"type": "message", "text": "hello"}
-
-    def test_encode_json(self) -> None:
-        payload = {"type": "message", "text": "hello"}
-
-        result = JsonWebsocketConsumer.encode_json(payload)
-
-        assert isinstance(result, str)
-        assert result == '{"type":"message","text":"hello"}'
-
-    def test_encode_json_uses_django_default(self) -> None:
-        value = uuid.UUID("12345678-1234-5678-1234-567812345678")
-
-        result = JsonWebsocketConsumer.encode_json({"id": value})
-
-        assert result == '{"id":"12345678-1234-5678-1234-567812345678"}'
-
-
-@pytest.mark.asyncio
-class TestAsyncJsonWebsocketConsumer:
-    async def test_decode_json(self) -> None:
-        payload = '{"type":"message","text":"hello"}'
-
-        result = await AsyncJsonWebsocketConsumer.decode_json(payload)
-
-        assert result == {"type": "message", "text": "hello"}
-
-    async def test_encode_json(self) -> None:
-        payload = {"type": "message", "text": "hello"}
-
-        result = await AsyncJsonWebsocketConsumer.encode_json(payload)
-
-        assert isinstance(result, str)
-        assert result == '{"type":"message","text":"hello"}'
-
-    async def test_encode_json_uses_django_default(self) -> None:
-        value = uuid.UUID("12345678-1234-5678-1234-567812345678")
-
-        result = await AsyncJsonWebsocketConsumer.encode_json({"id": value})
-
-        assert result == '{"id":"12345678-1234-5678-1234-567812345678"}'
+    def test_getattr_unknown(self) -> None:
+        with pytest.raises(AttributeError):
+            _ = consumers.Unknown  # type: ignore[attr-defined]
