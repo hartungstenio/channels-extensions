@@ -23,6 +23,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- Require `channels>=4.2`, the first version with the `aclose_old_connections` used by `ThreadSensitiveMiddleware`.
 - The `ImproperlyConfigured` raised by `get_channel_layer` now names the missing alias instead of a literal `{alias}`.
 
 ## [1.0.0] - 2026-11-17
