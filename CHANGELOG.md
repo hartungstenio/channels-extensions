@@ -8,6 +8,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-12
+
 ### Added
 
 - A `channels-extensions` Agent Skill, following the [Library Skills](https://library-skills.io/) project, bundled with the package for integrating and using the library in Django Channels projects.
@@ -57,6 +59,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - `CurrentSiteMiddleware` that mimics django's own `CurrentSiteMiddleware`
 - `JsonWebsocketConsumer` and `AsyncJsonWebsocketConsumer` for `orjson`-backed WebSocket JSON handling
 
-[unreleased]: https://github.com/hartungstenio/channels-extensions/compare/v1.0.0...HEAD
+[unreleased]: https://github.com/hartungstenio/channels-extensions/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/hartungstenio/channels-extensions/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/hartungstenio/channels-extensions/compare/v0.0.1...v1.0.0
 [0.0.1]: https://github.com/hartungstenio/channels-extensions/releases/tag/v0.0.1

@@ -20,7 +20,7 @@ code, never the channels-extensions library itself.
 
 For how to use the current APIs, follow the `channels-extensions` skill.
 
-## Unreleased
+## 1.1.0
 
 ### `channels_extensions.consumers` moved to `channels_extensions.contrib.orjson`
 
