@@ -58,6 +58,7 @@ class DummyChannelLayer(BaseChannelLayer):
     @override
     async def new_channel(self, prefix: str = "specific") -> str:
         """Return a new channel name that can be used as a specific channel in this process."""
+        await checkpoint()
         return f"{prefix}.null!{get_random_string(12)}"
 
     @override

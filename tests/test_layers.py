@@ -1,4 +1,5 @@
 import asyncio
+from unittest import mock
 
 import pytest
 from asyncio_extensions import TaskGroup, checkpoint
@@ -46,6 +47,14 @@ class TestDummyChannelLayer:
 
         assert got.startswith(expected_prefix)
         assert len(got) == len(expected_prefix) + 12
+
+    async def test_new_channel_checkpoint(self) -> None:
+        channel_layer = DummyChannelLayer()
+
+        with mock.patch("channels_extensions.layers.checkpoint", new_callable=mock.AsyncMock) as mocked:
+            await channel_layer.new_channel()
+
+        mocked.assert_awaited_once_with()
 
     async def test_new_channel_custom_prefix(self) -> None:
         channel_layer = DummyChannelLayer()

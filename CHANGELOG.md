@@ -27,6 +27,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 - Declare `channels>=4.2` as the minimum supported version; the 1.0.0 `ThreadSensitiveMiddleware` did not import with older ones.
 - `ThreadSensitiveMiddleware` now closes every database connection opened on the context's thread when the connection ends. It used to close only expired ones, so persistent connections (`CONN_MAX_AGE` above 0 or `None`) were left open, and never reused, until garbage collected.
+- `DummyChannelLayer.new_channel` now yields to the event loop, like the other methods.
 - The `ImproperlyConfigured` raised by `get_channel_layer` now names the missing alias instead of a literal `{alias}`.
 
 ## [1.0.0] - 2026-11-17
