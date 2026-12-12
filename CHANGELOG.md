@@ -8,6 +8,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- `channels_extensions.contrib.msgspec` with `JsonWebsocketConsumer` and `AsyncJsonWebsocketConsumer` backed by `msgspec` and `django-msgspec`, available through the new `msgspec` extra.
+
 ### Changed
 
 - The `orjson`-backed consumers moved to `channels_extensions.contrib.orjson`.

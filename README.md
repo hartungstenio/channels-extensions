@@ -11,10 +11,11 @@
 pip install channels-extensions
 ```
 
-The JSON consumers need the `orjson` extra:
+The JSON consumers need an optional extra, depending on the JSON library you want:
 
 ```console
 pip install channels-extensions[orjson]
+pip install channels-extensions[msgspec]
 ```
 
 ## Usage
@@ -90,12 +91,13 @@ application = ProtocolTypeRouter(
 Each WebSocket that queried the database now holds a connection until it closes, so make sure your connection pool (e.g. `max_size`) fits the number of concurrent sockets.
 
 ### JSON WebSocket consumers
-Drop-in replacements for channels' `JsonWebsocketConsumer` and `AsyncJsonWebsocketConsumer` that encode and decode JSON with a faster library.
+Drop-in replacements for channels' `JsonWebsocketConsumer` and `AsyncJsonWebsocketConsumer` that encode and decode JSON with a faster library:
 
-`channels_extensions.contrib.orjson` uses [`orjson`](https://github.com/ijl/orjson), with [`django-orjson`](https://github.com/adamchainz/django-orjson) to encode Django types (requires the `orjson` extra).
+- `channels_extensions.contrib.orjson` uses [`orjson`](https://github.com/ijl/orjson), with [`django-orjson`](https://github.com/adamchainz/django-orjson) to encode Django types (requires the `orjson` extra).
+- `channels_extensions.contrib.msgspec` uses [`msgspec`](https://github.com/jcrist/msgspec), with [`django-msgspec`](https://github.com/adamchainz/django-msgspec) to encode Django types (requires the `msgspec` extra).
 
 ```python
-from channels_extensions.contrib.orjson import AsyncJsonWebsocketConsumer
+from channels_extensions.contrib.msgspec import AsyncJsonWebsocketConsumer
 
 
 class EchoConsumer(AsyncJsonWebsocketConsumer):
