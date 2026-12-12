@@ -9,6 +9,8 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md). In addition:
   configuration, and recommended usage.
 - Run the focused test file first. Before finishing, run `hatch test --all` and every
   check in CONTRIBUTING.md, and report any failure instead of declaring the work done.
+- Before committing, have the `code-reviewer` subagent (`.claude/agents/code-reviewer.md`)
+  review the change, and fix or report what it finds.
 - Release a new version following `.agents/skills/release/SKILL.md`.
 - Prefix commit messages with the emoji for the type of change, e.g.
   `🐛 report the alias of a missing channel layer`:
